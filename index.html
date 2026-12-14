@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Намжаа · Интернэт програмчлалын аялал</title>
+  <meta name="description" content="SWE334 Интернэт програмчлал: сурсан зүйлс, гацсан алдаа, кофе хандив" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Үндсэн агуулга руу шилжих</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Үндсэн цэс">
+      <a href="#top" class="logo">NAMJAA<span>.swe334</span></a>
+      <ul class="nav-links">
+        <li><a href="#work">Аялал</a></li>
+        <li><a href="#bug">Breakdown</a></li>
+        <li><a href="#about">Дараа нь</a></li>
+        <li><a href="#coffee">Кофе</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 01 HERO -->
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="hero-stage" id="hero-stage">
+        <img class="hero-poster" id="hero-poster" src="hero-poster.svg" alt="Харанхуй дэвсгэр дээр гэрэлтсэн кофены аяга ба тавагны 3D маягийн зураг" width="1600" height="900" />
+        <div class="viewer-ui" id="viewer-ui" hidden>
+          <p class="viewer-hint" id="viewer-hint">Чирж эргүүлнэ · Сум товч: эргүүлэх · + / − : ойртуулах · R: анхны байрлал</p>
+          <div class="viewer-actions">
+            <button type="button" class="chip-btn" id="viewer-reset">Камер буцаах</button>
+            <button type="button" class="chip-btn" id="viewer-close">3D хаах</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <p class="kicker"><span class="rec" aria-hidden="true"></span>SWE334 · Интернэт програмчлал · 2026</p>
+        <h1 id="hero-title">Намжилмаа<br /><span>Хоосон файлаас интернэтэд бүрэн ажиллагаатай сайт хүртэл.</span></h1>
+        <p class="lead">Энэ хичээлээр өгөгдөл хадгалах, бүх хүнд нээлттэй вэб аппыг бие даан бүтээх, байршуулах зэрэг мэдлэгийг өгсөн.</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">Аяллыг үзэх</a>
+          <button type="button" class="btn btn-ghost" id="reel-open">
+            <span class="play" aria-hidden="true"></span>Showreel
+          </button>
+          <button type="button" class="btn btn-ghost" id="viewer-open">3D-ээр харах</button>
+        </div>
+        <p class="viewer-status" id="viewer-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <dl class="hero-meta">
+        <div><dt>Шат</dt><dd>9 / 14</dd></div>
+        <div><dt>Төсөл</dt><dd>4</dd></div>
+        <div><dt>Стек</dt><dd>HTML · JS · React · Supabase</dd></div>
+      </dl>
+    </section>
+
+    <!-- 02 МИНИЙ АЯЛАЛ (Work) -->
+    <section id="work" class="section" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">02 — Миний аялал</p>
+          <h2 id="work-title">14 шатнаас надад үлдсэн мэдлэг</h2>
+          <p class="section-sub">Ангилалаар шүүнэ үү. Карт дээр дарвал дэлгэрэнгүй нээгдэнэ. Картууд JS массиваас <code>forEach</code>-оор үүсдэг.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Ангилал шүүх" id="filters"></div>
+        <ul class="work-grid" id="work-grid"></ul>
+      </div>
+    </section>
+
+    <!-- 03 ХАМГИЙН ИХ ГАЦСАН АЛДАА (Breakdown) -->
+    <section id="bug" class="section section-alt" aria-labelledby="bug-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">03 — Хамгийн их гацсан алдаа · Breakdown</p>
+          <h2 id="bug-title">Захиалга “хадгалагдсан” мөртлөө хаана орж байгаа нь мэдэгдэхгүй.</h2>
+        </div>
+
+        <dl class="project-facts">
+          <div><dt>Төсөл</dt><dd>beauty-shop (хичээлийн төсөл)</dd></div>
+          <div><dt>Он</dt><dd>2026</dd></div>
+          <div><dt>Хэрэгсэл</dt><dd class="tools"><span>React</span><span>Supabase</span><span>Postgres</span></dd></div>
+          <div><dt>Давхарга</dt><dd>Өгөгдлийн сан (RLS)</dd></div>
+        </dl>
+
+        <div class="breakdown">
+          <article class="pass">
+            <p class="pass-label"><span>01</span>Шинж тэмдэг</p>
+            <p>“Захиалах” дарахад алдаа ч, амжилт ч гарахгүй. Захиалгаа Supabase-с уншихаар хоосон <code>[]</code> ирнэ. Console-д заримдаа <code>new row violates row-level security policy</code> гэж гарна.</p>
+          </article>
+          <article class="pass">
+            <p class="pass-label"><span>02</span>Аль давхаргад?</p>
+            <p>Эхлээд React state-ээ буруу гэж бодоод 2 цаг ухсан. Жинхэнэ асуудал <strong>өгөгдлийн сангийн давхаргад</strong> байсан: <code>orders</code> хүснэгтэд RLS асаалттай ч, хэрэглэгч өөрийн мөрөө нэмэх, унших policy бичээгүй байсан.</p>
+          </article>
+          <article class="pass">
+            <p class="pass-label"><span>03</span>Засвар</p>
+<pre><code>create policy "own orders" on orders
+  for all to authenticated
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);</code></pre>
+            <p>Insert хийхдээ <code>user_id</code>-г заавал дамжуулдаг болгосон.</p>
+          </article>
+        </div>
+
+        <h3 class="sub-title">“Ажиллахгүй байвал”: миний 4 алхам</h3>
+        <ol class="timeline">
+          <li><span>01</span><div><strong>Алдааг хар</strong><p>Console, Network tab-ыг нээж хүсэлтийн status, хариуг харсан.</p></div></li>
+          <li><span>02</span><div><strong>Давхаргаа тогтоо</strong><p>Хүсэлт явсан ч хариу хоосон тул frontend биш, сервер тал гэж ойлгосон.</p></div></li>
+          <li><span>03</span><div><strong>Нягтлах</strong><p>SQL Editor дээр ижил query ажиллуулж, policy-гүй үед RLS бүх мөрийг хаадгийг харсан.</p></div></li>
+          <li><span>04</span><div><strong>Засаад дахин тест хий</strong><p>Хоёр өөр хэрэглэгчээр нэвтэрч, хүн бүр зөвхөн өөрийн захиалгаа харж байгааг шалгасан.</p></div></li>
+        </ol>
+        <p class="lesson">Сургамж: Supabase хоосон буцаавал эхлээд RLS-ээ шалга.</p>
+      </div>
+    </section>
+
+    <!-- 04 ДАРААГИЙН АЛХАМ (About) -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container about">
+        <div class="about-side">
+          <img class="avatar-lg" src="avatar.svg" alt="Намжаагийн нэрийн эхний үсэг N бүхий дугуй аватар" width="160" height="160" />
+          <p class="eyebrow">04 — Дараагийн алхам</p>
+          <h2 id="about-title">Цаашид юу хийх вэ?</h2>
+          <p class="section-sub">СЭЗИС, Мэдээллийн системийн менежментийн оюутан. Одоогийн байдал:</p>
+          <ul class="status-list">
+            <li><span class="pill on">Нээлттэй</span>Мэдлэг</li>
+            <li><span class="pill on">Нээлттэй</span>Хамтын төсөл</li>
+            <li><span class="pill">Удахгүй</span>Бүтэн цагийн ажил</li>
+          </ul>
+        </div>
+        <ol class="next-list">
+          <li><span>01</span><div><h3>Дипломоо амжилттай хамгаалах</h3><p>React + Supabase мэдлэгээ үл хөдлөхийн агентуудад зориулсан Demo Realty системдээ хэрэглэж, бодитоор ажилладаг байдлаар хамгаална.</p></div></li>
+          <li><span>02</span><div><h3>Мэргэжлээрээ үргэлжлүүлж сурах</h3><p>TypeScript, тест бичих, Next.js-ийг судалж, “ажилладаг” кодоос “найдвартай” код руу шилжинэ.</p></div></li>
+          <li><span>03</span><div><h3>Өөрийгөө хөгжүүлэх</h3><p>Тогтмол жижиг төсөл хийж GitHub-аа идэвхтэй байлгана. Англи, япон хэлээ сайжруулж магистрт бэлдэнэ.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 05 КОФЕ БЭЛЭГЛЭХ -->
+    <section id="coffee" class="section section-alt" aria-labelledby="coffee-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">05 — Кофе бэлэглэх</p>
+          <h2 id="coffee-title">Энэ хуудас танд таалагдсан бол.</h2>
+          <p class="section-sub">Сургалтын төсөл тул бодит төлбөр авахгүй. Дэмжлэгээ л үлдээгээрэй.</p>
+        </div>
+
+        <div class="coffee-layout">
+          <form id="coffee-form" class="panel coffee-form" novalidate>
+            <fieldset class="cups">
+              <legend>Хэдэн кофе авч өгөх вэ?</legend>
+              <div class="cup-buttons">
+                <button type="button" class="cup-btn is-active" data-cups="1" aria-pressed="true"><span class="cup-label">1 кофе</span><span class="cup-price">5,000₮</span></button>
+                <button type="button" class="cup-btn" data-cups="2" aria-pressed="false"><span class="cup-label">2 кофе</span><span class="cup-price">10,000₮</span></button>
+                <button type="button" class="cup-btn" data-cups="4" aria-pressed="false"><span class="cup-label">4 кофе</span><span class="cup-price">20,000₮</span></button>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="donor-name">Нэр</label>
+              <input id="donor-name" name="name" type="text" maxlength="40" autocomplete="name" required aria-describedby="name-error" placeholder="Болд" />
+              <p id="name-error" class="field-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="donor-message">Мессеж <span class="optional">заавал биш</span></label>
+              <textarea id="donor-message" name="message" rows="3" maxlength="200" placeholder="Амжилт хүсье!"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="donate-btn">Хандивлах · <span id="donate-amount">5,000₮</span></button>
+            <p id="thanks" class="thanks" role="status" aria-live="polite" hidden></p>
+          </form>
+
+          <aside class="panel board" aria-labelledby="board-title">
+            <div class="board-head">
+              <h3 id="board-title">Дэмжигчдийн самбар</h3>
+              <p class="sync" id="sync-status">Ачаалж байна…</p>
+            </div>
+            <p class="total" id="total">☕ 0 кофе · 0₮</p>
+            <ul id="supporters" class="supporters"></ul>
+            <p id="empty" class="empty" hidden>Одоохондоо хандив алга. Эхний кофег та авч өгөөрэй.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Намжилмаа Эрдэнэ-Очир · СЭЗИС</p>
+      <p class="footer-links"><a href="https://github.com/b22ft1012-hash">GitHub</a><a href="https://namjilmaa-portfolio.vercel.app">Portfolio</a></p>
+    </div>
+  </footer>
+
+  <!-- SHOWREEL MODAL -->
+  <dialog id="reel" class="modal reel" aria-labelledby="reel-title">
+    <div class="modal-head">
+      <h2 id="reel-title">Showreel · 2026</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Хаах">✕</button>
+    </div>
+    <div class="reel-body">
+      <div class="reel-screen" id="reel-screen" aria-live="polite">
+        <p class="reel-tag" id="reel-tag"></p>
+        <p class="reel-title" id="reel-title-text"></p>
+<pre class="reel-code"><code id="reel-code"></code></pre>
+        <div class="reel-progress"><span id="reel-bar"></span></div>
+      </div>
+      <div class="reel-side">
+        <div class="reel-controls">
+          <button type="button" class="chip-btn" id="reel-prev" aria-label="Өмнөх">‹ Өмнөх</button>
+          <button type="button" class="chip-btn" id="reel-toggle">Түр зогсоох</button>
+          <button type="button" class="chip-btn" id="reel-next" aria-label="Дараах">Дараах ›</button>
+        </div>
+        <p class="eyebrow">Энэ хичээлээр хийсэн төслүүд</p>
+        <ul class="reel-projects">
+          <li><strong>ISM Digital Museum</strong><span>React · Supabase · Гэрийн даалгавар 1</span></li>
+          <li><strong>beauty-shop</strong><span>React · Supabase · Төслийн ажил</span></li>
+          <li><strong>Portfolio (NamjaaOS)</strong><span>React · Vercel · Бие даалт 2</span></li>
+          <li><strong>Энэ хуудас</strong><span>HTML · CSS · JS · Семинар</span></li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- PROJECT (STAGE) MODAL -->
+  <dialog id="stage-modal" class="modal stage-modal" aria-labelledby="stage-title">
+    <div class="modal-head">
+      <p class="eyebrow" id="stage-kicker"></p>
+      <button type="button" class="icon-btn" data-close aria-label="Хаах">✕</button>
+    </div>
+    <h2 id="stage-title"></h2>
+    <dl class="project-facts compact">
+      <div><dt>Он</dt><dd>2026</dd></div>
+      <div><dt>Ангилал</dt><dd id="stage-cat"></dd></div>
+      <div><dt>Хэрэгсэл</dt><dd class="tools" id="stage-tools"></dd></div>
+    </dl>
+    <h3 class="sub-title">Юу сурсан бэ</h3>
+    <p id="stage-learned"></p>
+    <h3 class="sub-title">Кодын жишээ</h3>
+<pre class="code-block"><code id="stage-code"></code></pre>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
