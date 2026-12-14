@@ -1,32 +1,34 @@
 # Миний интернэт програмчлалын аялал + Кофе хандив
 
-SWE334 семинарын ажил: HTML/CSS/JS, нэмэлт оноонд Supabase.
+SWE334 · Интернэт програмчлал · Семинар. Намжилмаа Эрдэнэ-Очир, СЭЗИС.
+
+- **Сайт:** https://swe334-journey.vercel.app
+- **Хэрэгсэл:** HTML / CSS / JavaScript, Three.js (3D аяга), Supabase (нэмэлт +0.5)
+
+## Хэсгүүд
+1. **Нүүр:** нэр, "Энэ хичээл надад юу өгсөн бэ", зураг, Showreel, 3D харагдац
+2. **Миний аялал:** 14 шатнаас 9 нь, ангиллаар шүүнэ, карт бүрт кодын жишээ
+3. **Хамгийн их гацсан алдаа:** beauty-shop дээрх Supabase RLS, "Ажиллахгүй байвал"-ын 4 алхам
+4. **Дараагийн алхам:** 3 зорилго
+5. **Надад кофе аваад өгөөч:** 1/2/4 кофе, форм, Дэмжигчдийн самбар, нийт дүн
+
+## Техникийн шаардлага
+- [x] `header`, `main`, `section`, `footer` семантик таг, `h1` ганцхан
+- [x] Mobile-first: утсанд 1 багана, 768px+ дээр 2–3 багана (Grid)
+- [x] "Миний аялал" картууд `stages` массиваас `forEach`-оор үүснэ (`script.js`)
+- [x] Нэр, мессеж `textContent`-оор (innerHTML биш)
+- [x] Жагсаалт `JSON.stringify` / `JSON.parse`-аар localStorage-д хадгалагдана
+- [x] Зураг бүр `alt`-тай, input бүр `label`-тай
+- [x] Vercel-д байршсан, Console-д улаан алдаагүй
+- [x] **Нэмэлт +0.5:** Supabase `coffee_supporters` хүснэгт. Бүх зочин нэг жагсаалт харна. RLS: зөвхөн `select`, `insert` зөвшөөрөгдсөн. Сервер хариу өгөхгүй бол localStorage-оос уншина.
 
 ## Файлууд
-- `index.html`: 5 хэсэг + Showreel, төслийн modal
-- `style.css`: харанхуй загвар, mobile-first, 768px+ дээр 2+ багана
-- `script.js`: картууд `forEach`-оор массиваас, шүүлтүүр, showreel, кофе хандив (Supabase + localStorage)
-- `viewer.js`: Three.js 3D аяга ("3D-ээр харах" дарахад л ачаалагдана)
+- `index.html`: бүтэц, Showreel ба төслийн modal (`<dialog>`)
+- `style.css`: харанхуй загвар, mobile-first
+- `script.js`: картууд, шүүлтүүр, showreel, кофе хандив
+- `viewer.js`: Three.js 3D аяга, "3D-ээр харах" дарахад л ачаалагдана. Гараар удирдаж болно (сум, +/−, R)
 - `hero-poster.svg`, `avatar.svg`, `favicon.svg`: зургууд
 - `DESIGN.md`: дизайны дүрэм
 
-## Байршуулах (GitHub → Vercel)
-```bash
-git init
-git add .
-git commit -m "seminar: journey + coffee"
-git branch -M main
-git remote add origin https://github.com/b22ft1012-hash/coffee-journey.git
-git push -u origin main
-```
-Vercel → Add New Project → `coffee-journey` репо → Framework: **Other** → Deploy.
-
-## Шалгах хуудас
-- [ ] header/main/section/footer, h1 ганцхан
-- [ ] Утсанд 1 багана, 768px+ дээр 2+ багана
-- [ ] Картууд массиваас `forEach`-оор үүсдэг
-- [ ] Нэр, мессеж `textContent`-оор
-- [ ] `JSON.stringify` / `JSON.parse`
-- [ ] Зураг бүр alt-тай, input бүр label-тай
-- [ ] Console-д улаан алдаагүй
-- [ ] +0.5: Supabase `coffee_supporters` хүснэгт (RLS: select + insert)
+## Локал дээр ажиллуулах
+VS Code → Live Server → `index.html`. 3D нь ES module ашигладаг тул файлыг шууд давхар дарж нээхэд ажиллахгүй.
